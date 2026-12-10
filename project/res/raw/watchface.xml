@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="@string/color_label" defaultValue="0">
+      <ColorOption id="0" displayName="@string/color_theme_0" colors="#00e5ff #facc15"/>
+      <ColorOption id="1" displayName="@string/color_theme_1" colors="#facc15 #00e5ff"/>
+      <ColorOption id="2" displayName="@string/color_theme_2" colors="#f0abfc #22d3ee"/>
+      <ColorOption id="3" displayName="@string/color_theme_3" colors="#4ade80 #facc15"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+
+  <Scene backgroundColor="#ff000000">
+    <PartImage x="0" y="0" width="450" height="450" tintColor="#ffffffff">
+      <Image resource="dial"/>
+      <Variant mode="AMBIENT" target="alpha" value="70"/>
+    </PartImage>
+
+    <!-- Data list, bottom left -->
+    <Group x="0" y="0" width="450" height="450" name="data_list">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartDraw x="88" y="247" width="118" height="3" tintColor="[CONFIGURATION.accent.0]">
+        <Rectangle x="0" y="0" width="118" height="3">
+          <Fill color="#ffffffff"/>
+        </Rectangle>
+      </PartDraw>
+      <PartDraw x="88" y="375" width="118" height="3" tintColor="[CONFIGURATION.accent.0]">
+        <Rectangle x="0" y="0" width="118" height="3">
+          <Fill color="#ffffffff"/>
+        </Rectangle>
+      </PartDraw>
+      <PartText x="88" y="252" width="130" height="30">
+        <Text align="START">
+          <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#ffffffff">
+            <Template>👣 %,d<Parameter expression="[STEP_COUNT]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="88" y="282" width="130" height="30">
+        <Text align="START">
+          <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#ffffffff">
+            <Template>♥ %d<Parameter expression="round([HEART_RATE])"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="88" y="312" width="130" height="30">
+        <Text align="START">
+          <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#ffffffff">
+            <Template>🌡 %d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="88" y="342" width="130" height="30">
+        <Text align="START">
+          <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#ffffffff">
+            <Template>🔔 %d<Parameter expression="[UNREAD_NOTIFICATION_COUNT]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+
+    <!-- Date and digital time, bottom right -->
+    <Group x="0" y="0" width="450" height="450" name="digital">
+      <Variant mode="AMBIENT" target="alpha" value="110"/>
+      <PartText x="252" y="262" width="140" height="28">
+        <Text align="END">
+          <Font family="SYNC_TO_DEVICE" size="24" color="#ffcbd5e1">
+            <Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+      <DigitalClock x="0" y="0" width="450" height="450">
+        <TimeText x="240" y="288" width="82" height="64" align="END" format="hh" hourFormat="SYNC_TO_DEVICE">
+          <Font family="SYNC_TO_DEVICE" size="62" weight="BOLD" color="[CONFIGURATION.accent.0]"/>
+        </TimeText>
+        <TimeText x="326" y="288" width="70" height="64" align="START" format="mm">
+          <Font family="SYNC_TO_DEVICE" size="62" weight="BOLD" color="#ffffffff"/>
+        </TimeText>
+      </DigitalClock>
+      <PartText x="240" y="356" width="24" height="24">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="[CONFIGURATION.accent.1]">⚡</Font>
+        </Text>
+      </PartText>
+      <PartDraw x="268" y="362" width="118" height="13">
+        <RoundRectangle x="0" y="0" width="118" height="13" cornerRadiusX="6" cornerRadiusY="6">
+          <Fill color="#ff334155"/>
+        </RoundRectangle>
+      </PartDraw>
+      <PartDraw x="268" y="362" width="118" height="13" tintColor="[CONFIGURATION.accent.1]">
+        <Transform target="width" value="[BATTERY_PERCENT] * 1.18"/>
+        <RoundRectangle x="0" y="0" width="118" height="13" cornerRadiusX="6" cornerRadiusY="6">
+          <Fill color="#ffffffff"/>
+        </RoundRectangle>
+      </PartDraw>
+      <PartText x="252" y="380" width="140" height="20">
+        <Text align="END">
+          <Font family="SYNC_TO_DEVICE" size="15" color="#ff94a3b8">
+            <Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+
+    <!-- Rotating second dot -->
+    <PartDraw x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.accent.1]">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Transform target="angle" value="[SECOND] * 6"/>
+      <Ellipse x="218" y="13" width="14" height="14">
+        <Fill color="#ffffffff"/>
+      </Ellipse>
+    </PartDraw>
+
+    <AnalogClock x="0" y="0" width="450" height="450">
+      <HourHand resource="hour" x="212" y="120" width="26" height="123"
+                pivotX="0.5" pivotY="0.8537" tintColor="[CONFIGURATION.accent.0]"/>
+      <MinuteHand resource="minute" x="214" y="65" width="22" height="178"
+                  pivotX="0.5" pivotY="0.8989" tintColor="[CONFIGURATION.accent.0]"/>
+    </AnalogClock>
+
+    <PartDraw x="214" y="214" width="22" height="22">
+      <Ellipse x="0" y="0" width="22" height="22">
+        <Stroke color="#ff64748b" thickness="3"/>
+      </Ellipse>
+    </PartDraw>
+  </Scene>
+</WatchFace>
