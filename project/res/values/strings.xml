@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">SYTRA Pulse</string>
+    <string name="color_label">الألوان</string>
+    <string name="color_theme_0">سماوي وأصفر</string>
+    <string name="color_theme_1">أصفر وسماوي</string>
+    <string name="color_theme_2">وردي وسماوي</string>
+    <string name="color_theme_3">أخضر وأصفر</string>
+</resources>
